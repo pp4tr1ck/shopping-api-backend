@@ -1,0 +1,25 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model user {
+  id       Int     @id @default(autoincrement())
+  name     String  @db.VarChar(255)
+  email    String  @unique(map: "IDX_e12875dfb3b1d92d7d7c5377e2") @db.VarChar(255)
+  password String? @db.VarChar(255)
+  tasks    task[]
+}
+
+model task {
+  id        Int     @id @default(autoincrement())
+  title     String  @db.VarChar(255)
+  completed Boolean @default(false)
+  userId    Int
+  user      user    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId], map: "task_userId_idx")
+}
