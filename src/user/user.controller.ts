@@ -21,7 +21,7 @@ import { LoginUserDto } from './dto/login-user.dto';
 import { JwtAuthGuard } from './jwt-auth.guard';
 import { UserService } from './user.service';
 
-@ApiTags('users')
+@ApiTags('user')
 @Controller('user')
 export class UserController {
   constructor(private readonly userService: UserService) {}
@@ -48,9 +48,7 @@ export class UserController {
     return { message: 'You can access this route because token is valid' };
   }
 
-  @ApiBearerAuth()
   @ApiOperation({ summary: 'List users' })
-  @UseGuards(JwtAuthGuard)
   @Get()
   findAll(@Query() query: { name?: string; email?: string }) {
     return this.userService.findAll(query);
